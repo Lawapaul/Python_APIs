@@ -1,0 +1,5 @@
+2026-12-07 10:00:01 INFO user=asha Login ok
+2026-12-07 10:02:15 WARNING user=ravi Slow request
+2026-12-07 10:05:40 ERROR user=asha Database timeout
+broken line
+2026-12-07 11:15:00 INFO user=meena Logout
