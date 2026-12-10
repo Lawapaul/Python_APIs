@@ -1,4 +1,5 @@
 from pathlib import Path
+from parser import parse_line
 
 def count_levels(path: Path) -> tuple[dict[str,int],list[dict[int,str]]]:
     valid = {}
@@ -6,13 +7,12 @@ def count_levels(path: Path) -> tuple[dict[str,int],list[dict[int,str]]]:
     counter = 0
     try:
         with open(path,'r',newline="",encoding="utf-8") as file:
-            data = file.readlines()
-            for line in data:
-                curr = line.strip().split(" ")
-                if(len(curr) < 5):
+            for line in file:
+                data = parse_line(line)
+                if(data==None):
                     invalid.append(line)
                 else:
-                    valid[curr[2]] = valid.get(curr[2],0)+1
+                    valid[data["level"]] = valid.get(data["level"],0)+1
     except FileNotFoundError:
         raise "File not found. Check again"
 
