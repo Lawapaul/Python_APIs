@@ -1,6 +1,8 @@
 from pathlib import Path
+from .models import LogEntry
+from datetime import datetime
 
-def parse_line(data: str) -> dict[str,str] | None:
+def parse_line(data: str) -> LogEntry | None:
     data = data.strip().split(maxsplit=4)
     acceptable = ["INFO","WARNING","ERROR"]
     keys = ["date","time","level","user","message"]
@@ -10,11 +12,21 @@ def parse_line(data: str) -> dict[str,str] | None:
     if(not data[3]):
         return None
     result = dict(zip(keys,data))
-    return result
+    date_format = '%Y-%m-%d %H:%M:%S'
+    try:
+        date_time = datetime.strptime(result['date'] + " " + result['time'],date_format)
+    except ValueError:
+        return None
+    obj = LogEntry(date_time,result['level'],result['user'],result['message'])
+    return obj
 
 if __name__ == "__main__":
     path = Path.cwd()/ "week_01/app.log"
+    entries = []
     with open(path,'r',newline="",encoding="utf-8") as file:
         for line in file:
-            print(parse_line(line))
+            curr = parse_line(line)
+            if curr is not None:
+                entries.append(curr)
+    print(entries)
 
