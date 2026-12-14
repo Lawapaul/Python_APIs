@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 class LogFileError(Exception):
     pass
 
