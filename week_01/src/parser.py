@@ -15,6 +15,9 @@ def parse_line(data: str) -> LogEntry | None:
     date_format = '%Y-%m-%d %H:%M:%S'
     try:
         date_time = datetime.strptime(result['date'] + " " + result['time'],date_format)
+        month = date_time.month
+        if month > 12 or month < 0:
+            return None
     except ValueError:
         return None
     obj = LogEntry(date_time,result['level'],result['user'],result['message'])
