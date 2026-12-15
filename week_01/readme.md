@@ -37,7 +37,7 @@ ERROR: 1
 
 # Filter by level:
 
-python week01/count.py week01/app.log --level ERROR
+python week01/count.py week01/app.log
 
 # Test
 python -m pytest week01 -v
